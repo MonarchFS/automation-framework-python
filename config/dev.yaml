@@ -1,0 +1,10 @@
+#Default envrionment configuration
+
+browser: chrome
+headless: false
+
+ui:
+  base_url: "https://opensource-demo.orangehrmlive.com"
+
+api:
+  base_url: "https://restful-booker.herokuapp.com"

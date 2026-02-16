@@ -1,16 +1,23 @@
-# automation-framework-python
+# Python Automation Framework
 
-Scalable automation framework (Python, Selenium, pytest) for OrangeHRM UI and Restful Booker API.
+## Features implemented so far
 
-## Goals
-- Modular, extensible test framework (UI + API)
-- Multi-browser, headless, parallel execution
-- CI-ready (GitHub Actions)
+- Multi-environment configuration (dev/qa/prod) using YAML
+- Config loader using Python class
+- pytest framework setup
+- DriverFactory for multi-browser support
+- Headless execution support
+- Base test for OrangeHRM
 
-## Quickstart
-1. python3.11 -m venv .venv
-2. source .venv/bin/activate
-3. pip install -r requirements.txt
-4. pytest -q
+## Tech Stack
+- Python 3.11+
+- Selenium 4
+- pytest
+- PyYAML
 
-See docs/ for design notes.
+More features coming:
+- Page Object Model
+- Explicit waits
+- API automation
+- Reporting
+- CI/CD
