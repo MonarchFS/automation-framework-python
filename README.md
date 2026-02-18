@@ -1,23 +1,63 @@
 # Python Automation Framework
 
-## Features implemented so far
+Production-style UI & API automation framework built using Python, Selenium, and pytest.
 
-- Multi-environment configuration (dev/qa/prod) using YAML
-- Config loader using Python class
-- pytest framework setup
-- DriverFactory for multi-browser support
+This project demonstrates scalable test automation architecture suitable for real-world enterprise environments.
+
+---
+
+## Features Implemented
+
+### Configuration
+- Multi-environment support (dev / qa / prod) using YAML
+- Centralized Config loader
+- Environment selection via pytest CLI (`--env`)
+
+### UI Automation
+- Selenium 4 with Selenium Manager (no driver download required)
+- Multi-browser support (Chrome, Firefox, Edge)
 - Headless execution support
-- Base test for OrangeHRM
+- DriverFactory for centralized driver management
+- Pytest fixtures for driver lifecycle
+
+### Framework Architecture
+- Page Object Model base structure
+- BasePage class with reusable actions
+- Explicit wait utilities (WebDriverWait based)
+- No implicit waits (best practice)
+
+### Project Structure
+- Clean separation of:
+  - UI tests
+  - API tests
+  - Core framework logic
+  - Utilities
+  - Configuration
+
+---
 
 ## Tech Stack
+
 - Python 3.11+
 - Selenium 4
 - pytest
 - PyYAML
 
-More features coming:
-- Page Object Model
-- Explicit waits
-- API automation
-- Reporting
-- CI/CD
+---
+
+## Upcoming Features
+
+- OrangeHRM Page Objects (Login, Dashboard)
+- API Automation (Restful Booker)
+- Logging
+- Screenshot on failure
+- HTML/Allure Reporting
+- Parallel execution (pytest-xdist)
+- GitHub Actions CI
+
+---
+
+## How to Run
+
+Install dependencies:
+
