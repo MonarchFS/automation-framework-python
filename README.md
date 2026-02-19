@@ -2,62 +2,109 @@
 
 Production-style UI & API automation framework built using Python, Selenium, and pytest.
 
-This project demonstrates scalable test automation architecture suitable for real-world enterprise environments.
+This project demonstrates scalable test automation architecture suitable for real-world enterprise environments and automation roles.
 
 ---
 
 ## Features Implemented
 
 ### Configuration
-- Multi-environment support (dev / qa / prod) using YAML
-- Centralized Config loader
-- Environment selection via pytest CLI (`--env`)
+
+* Multi-environment support (dev / qa / prod) using YAML
+* Centralized Config loader
+* Environment selection via pytest CLI (`--env`)
 
 ### UI Automation
-- Selenium 4 with Selenium Manager (no driver download required)
-- Multi-browser support (Chrome, Firefox, Edge)
-- Headless execution support
-- DriverFactory for centralized driver management
-- Pytest fixtures for driver lifecycle
 
-### Framework Architecture
-- Page Object Model base structure
-- BasePage class with reusable actions
-- Explicit wait utilities (WebDriverWait based)
-- No implicit waits (best practice)
+* Selenium 4 with Selenium Manager (no driver download required)
+* Multi-browser support (Chrome, Firefox, Edge)
+* DriverFactory for centralized browser management
+* Headless execution support (configurable)
+* Pytest fixtures for driver lifecycle (setup/teardown)
 
-### Project Structure
-- Clean separation of:
-  - UI tests
-  - API tests
-  - Core framework logic
-  - Utilities
-  - Configuration
+### Page Object Model (OrangeHRM)
+
+* Login Page Object
+* Business action method: `login(username, password)`
+* Dashboard verification after login
+
+### Framework Core
+
+* BasePage with reusable actions:
+
+  * click
+  * type
+  * find
+  * visibility checks
+  * screenshot support
+* Explicit wait utilities using WebDriverWait
+* No implicit waits (industry best practice)
+
+### Project Architecture
+
+Clean separation of layers:
+
+* `tests/ui` – UI tests
+* `tests/api` – API tests (future)
+* `core` – Driver and base framework logic
+* `pages` – Page Object Models
+* `utils` – Helpers (waits, config)
+* `config` – Environment settings
 
 ---
 
 ## Tech Stack
 
-- Python 3.11+
-- Selenium 4
-- pytest
-- PyYAML
-
----
-
-## Upcoming Features
-
-- OrangeHRM Page Objects (Login, Dashboard)
-- API Automation (Restful Booker)
-- Logging
-- Screenshot on failure
-- HTML/Allure Reporting
-- Parallel execution (pytest-xdist)
-- GitHub Actions CI
+* Python 3.11+
+* Selenium 4
+* pytest
+* PyYAML
 
 ---
 
 ## How to Run
 
-Install dependencies:
+### 1. Install dependencies
 
+```
+pip install -r requirements.txt
+```
+
+### 2. Run all tests (default: dev environment)
+
+```
+pytest
+```
+
+### 3. Run tests for specific environment
+
+```
+pytest --env=qa
+```
+
+### 4. Run specific test
+
+```
+pytest -k login
+```
+
+---
+
+## Upcoming Features
+
+* Restful Booker API Automation
+* Logging framework
+* Screenshot on failure
+* HTML / Allure reporting
+* Parallel execution (pytest-xdist)
+* GitHub Actions CI
+
+---
+
+## Purpose
+
+This framework is built as a automation portfolio project to demonstrate:
+
+* Clean architecture
+* Scalable design
+* Real-world automation practices
