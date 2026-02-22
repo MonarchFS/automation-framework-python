@@ -2,7 +2,6 @@
 # Apply headless if needed
 # Return driver
 #will use Selenium Manager (no driver downloads required).
-from requests import options
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions

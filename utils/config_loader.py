@@ -31,7 +31,7 @@ class Config:
 
 
     # ---- Properties for easy access ----
-
+    #@property allows us to call a method like a variable.
     @property
     def browser(self):
         return self.config_data.get("browser")  #from the config data dictionary we use get than keyord browser to get the value

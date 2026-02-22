@@ -37,6 +37,7 @@ def config(request): #request is a special pytest object that gives access to Te
     """
 
     env = request.config.getoption("--env")
+    print(f"\nCreating Config for env: {env}")
     return Config(env=env)
 
 

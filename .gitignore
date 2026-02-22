@@ -24,3 +24,7 @@ Thumbs.db
 # Credentials (you should store secrets in CI secrets, not in repo)
 .env
 secrets.json
+
+#sample test files
+sample files/
+

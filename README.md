@@ -1,8 +1,8 @@
 # Python Automation Framework
 
-Production-style UI & API automation framework built using Python, Selenium, and pytest.
+Production-style UI & API automation framework built using Python, Selenium, pytest, and requests.
 
-This project demonstrates scalable test automation architecture suitable for real-world enterprise environments and automation roles.
+This project demonstrates scalable test automation architecture suitable for real-world enterprise environments and automation roles (3–5 years experience level).
 
 ---
 
@@ -14,6 +14,8 @@ This project demonstrates scalable test automation architecture suitable for rea
 * Centralized Config loader
 * Environment selection via pytest CLI (`--env`)
 
+---
+
 ### UI Automation
 
 * Selenium 4 with Selenium Manager (no driver download required)
@@ -22,14 +24,13 @@ This project demonstrates scalable test automation architecture suitable for rea
 * Headless execution support (configurable)
 * Pytest fixtures for driver lifecycle (setup/teardown)
 
+---
+
 ### Page Object Model (OrangeHRM)
 
 * Login Page Object
 * Business action method: `login(username, password)`
 * Dashboard verification after login
-
-### Framework Core
-
 * BasePage with reusable actions:
 
   * click
@@ -40,14 +41,28 @@ This project demonstrates scalable test automation architecture suitable for rea
 * Explicit wait utilities using WebDriverWait
 * No implicit waits (industry best practice)
 
+---
+
+### API Automation (Restful Booker)
+
+* BaseAPIClient built using `requests.Session`
+* Environment-based API execution
+* Service-level client (`RestfulBookerClient`)
+* GET `/booking` validation
+* POST `/booking` creation validation
+* End-to-end API workflow testing
+
+---
+
 ### Project Architecture
 
 Clean separation of layers:
 
 * `tests/ui` – UI tests
-* `tests/api` – API tests (future)
+* `tests/api` – API tests
 * `core` – Driver and base framework logic
 * `pages` – Page Object Models
+* `api` – Service-level API clients
 * `utils` – Helpers (waits, config)
 * `config` – Environment settings
 
@@ -58,6 +73,7 @@ Clean separation of layers:
 * Python 3.11+
 * Selenium 4
 * pytest
+* requests
 * PyYAML
 
 ---
@@ -82,17 +98,22 @@ pytest
 pytest --env=qa
 ```
 
-### 4. Run specific test
+### 4. Run UI tests only
 
 ```
-pytest -k login
+pytest -m ui
+```
+
+### 5. Run API tests only
+
+```
+pytest -m api
 ```
 
 ---
 
 ## Upcoming Features
 
-* Restful Booker API Automation
 * Logging framework
 * Screenshot on failure
 * HTML / Allure reporting
@@ -103,7 +124,7 @@ pytest -k login
 
 ## Purpose
 
-This framework is built as a automation portfolio project to demonstrate:
+This framework is built as an automation portfolio project to demonstrate:
 
 * Clean architecture
 * Scalable design
