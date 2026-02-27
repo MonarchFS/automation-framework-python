@@ -16,3 +16,4 @@ def test_valid_login(driver):
     login_page.login("Admin","admin123")
 
     assert login_page.is_dashboard_displayed(),"Dashboard not displayed"
+    assert "dashboard" in driver.current_url.lower(), "URL did not navigate to dashboard"

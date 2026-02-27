@@ -2,7 +2,7 @@
 
 Production-style UI & API automation framework built using Python, Selenium, pytest, and requests.
 
-This project demonstrates scalable test automation architecture suitable for real-world enterprise environments and automation roles (3–5 years experience level).
+This project demonstrates scalable test automation architecture suitable for real-world enterprise environments and automation roles.
 
 ---
 
@@ -53,7 +53,17 @@ This project demonstrates scalable test automation architecture suitable for rea
 * End-to-end API workflow testing
 
 ---
+### Framework Stability
 
+* Session-level logging configured in conftest.py
+* Centralized log file generation (logs/test.log)
+* Module-level logging using logging.getLogger(__name__)
+* Automatic screenshot capture on UI test failure
+* Pytest hook (pytest_runtest_makereport) to detect failures
+* Screenshot saved with test name and timestamp
+* UI and API tests handled separately (screenshots only for UI)
+
+---
 ### Project Architecture
 
 Clean separation of layers:
@@ -114,11 +124,10 @@ pytest -m api
 
 ## Upcoming Features
 
-* Logging framework
-* Screenshot on failure
 * HTML / Allure reporting
 * Parallel execution (pytest-xdist)
 * GitHub Actions CI
+* Retry mechanism for flaky tests
 
 ---
 
