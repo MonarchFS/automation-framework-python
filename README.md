@@ -62,6 +62,7 @@ This project demonstrates scalable test automation architecture suitable for rea
 * Pytest hook (pytest_runtest_makereport) to detect failures
 * Screenshot saved with test name and timestamp
 * UI and API tests handled separately (screenshots only for UI)
+* Retry mechanism using pytest-rerunfailures (1 retry configured in pytest.ini)
 
 ---
 ### Project Architecture
@@ -85,6 +86,7 @@ Clean separation of layers:
 * pytest
 * requests
 * PyYAML
+* pytest-rerunfailures
 
 ---
 
@@ -127,7 +129,6 @@ pytest -m api
 * HTML / Allure reporting
 * Parallel execution (pytest-xdist)
 * GitHub Actions CI
-* Retry mechanism for flaky tests
 
 ---
 
